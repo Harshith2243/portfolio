@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aripelli Harshith — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#03070d; --bg2:#070e18; --bg3:#0a1525;
+      --surface:#0d1e30; --surface2:#112438;
+      --border:rgba(100,180,255,.08); --border2:rgba(100,180,255,.18);
+      --accent:#38bdf8; --gold:#f59e0b;
+      --text:#e2eeff; --text2:#7a9bb8; --text3:#3d5a72;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+
+    /* Cursor */
+    #cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen;}
+    #cur-ring{position:fixed;width:40px;height:40px;border-radius:50%;border:1px solid rgba(56,189,248,.4);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;}
+    body.hov #cur{width:18px;height:18px;background:#fff;}
+    body.hov #cur-ring{width:60px;height:60px;border-color:rgba(56,189,248,.7);}
+
+    /* Stars canvas */
+    #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+    /* Grid */
+    .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(56,189,248,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.025) 1px,transparent 1px);background-size:80px 80px;}
+
+    /* Aurora */
+    .aurora{position:fixed;pointer-events:none;border-radius:50%;filter:blur(100px);z-index:0;}
+    .a1{width:700px;height:700px;top:-200px;right:-200px;background:radial-gradient(circle,rgba(56,189,248,.08) 0%,transparent 70%);}
+    .a2{width:500px;height:500px;bottom:10%;left:-100px;background:radial-gradient(circle,rgba(99,102,241,.07) 0%,transparent 70%);}
+    .a3{width:400px;height:400px;top:40%;right:10%;background:radial-gradient(circle,rgba(245,158,11,.05) 0%,transparent 70%);}
+
+    /* Nav */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:70px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(3,7,13,.75);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;color:var(--accent);}
+    .nav-links{display:flex;gap:36px;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--text2);font-size:.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color .3s;}
+    .nav-links a:hover{color:var(--accent);}
+    .nav-badge{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:1.5px;color:var(--accent);border:1px solid rgba(56,189,248,.3);padding:6px 14px;border-radius:30px;display:flex;align-items:center;gap:7px;}
+    .ldot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pd 1.5s ease-in-out infinite;}
+    @keyframes pd{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(56,189,248,.5)}50%{opacity:.6;box-shadow:0 0 0 5px rgba(56,189,248,0)}}
+
+    /* Hero */
+    #hero{min-height:100vh;display:flex;align-items:center;padding:100px 60px 60px;position:relative;z-index:2;}
+    .hero-in{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .hero-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+    .hero-tag::before{content:'';width:30px;height:1px;background:var(--accent);}
+    .hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,6vw,5.5rem);font-weight:700;line-height:.95;letter-spacing:-2px;margin-bottom:10px;}
+    .hero-name .ln2{font-style:italic;color:var(--accent);}
+    .hero-sub{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--text2);letter-spacing:1.5px;margin-bottom:32px;min-height:1.4em;}
+    .cur-b{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:middle;animation:bl .8s step-end infinite;}
+    @keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+    .hero-desc{color:var(--text2);font-size:.95rem;line-height:1.85;margin-bottom:40px;max-width:480px;}
+    .hero-desc strong{color:var(--text);font-weight:600;}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+    .bp{background:var(--accent);color:#03070d;padding:13px 30px;font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all .3s;display:inline-block;border:none;}
+    .bp:hover{background:#7dd3fc;transform:translateY(-3px);box-shadow:0 12px 32px rgba(56,189,248,.3);}
+    .bo{border:1px solid var(--border2);color:var(--text2);padding:13px 30px;font-family:'Syne',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all .3s;display:inline-block;}
+    .bo:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+    /* Hero right */
+    .hero-r{display:flex;flex-direction:column;gap:14px;}
+    .scard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;transition:all .3s;position:relative;overflow:hidden;}
+    .scard::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height .4s;border-radius:3px 0 0 3px;}
+    .scard:hover{border-color:var(--border2);transform:translateX(7px);}
+    .scard:hover::before{height:100%;}
+    .s-lbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;}
+    .s-val{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1;}
+    .s-ico{font-size:2rem;opacity:.15;}
+    .hero-loc{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text3);letter-spacing:2px;display:flex;align-items:center;gap:8px;padding:14px 26px;background:var(--surface);border:1px solid var(--border);border-radius:10px;}
+    .hero-loc::before{content:'◈';color:var(--accent);}
+
+    /* Sections */
+    .wrap{max-width:1100px;margin:0 auto;padding:100px 60px;position:relative;z-index:2;opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.16,1,.3,1);}
+    .wrap.vis{opacity:1;transform:translateY(0);}
+    .sh{display:flex;align-items:baseline;gap:18px;margin-bottom:60px;padding-bottom:22px;border-bottom:1px solid var(--border);}
+    .sn{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:2px;}
+    .st{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;letter-spacing:-1px;}
+    .st em{font-style:italic;color:var(--accent);}
+    .sl{flex:1;height:1px;background:var(--border);margin-bottom:5px;}
+
+    /* About */
+    .ag{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start;}
+    .ap{color:var(--text2);font-size:.97rem;line-height:1.9;margin-bottom:18px;}
+    .ap strong{color:var(--text);font-weight:600;}
+    .atags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+    .tpill{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:1px;padding:5px 14px;border:1px solid var(--border2);color:var(--text2);border-radius:30px;transition:all .3s;}
+    .tpill:hover{border-color:var(--accent);color:var(--accent);}
+    .itable{width:100%;border-collapse:collapse;}
+    .itable tr{border-bottom:1px solid var(--border);}
+    .itable td{padding:16px 0;vertical-align:middle;}
+    .ik{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;width:110px;}
+    .iv{font-size:.9rem;color:var(--text);}
+    .iv a{color:var(--accent);text-decoration:none;}
+    .avail{display:inline-flex;align-items:center;gap:7px;}
+    .adot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pd 1.5s ease-in-out infinite;}
+
+    /* Skills */
+    .skw{display:flex;flex-direction:column;gap:44px;}
+    .skcn{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;}
+    .skf{display:flex;flex-wrap:wrap;gap:10px;}
+    .skp{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);padding:11px 20px;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--text2);transition:all .3s;cursor:default;}
+    .skp img{width:22px;height:22px;object-fit:contain;filter:grayscale(1) brightness(.5);transition:filter .3s;}
+    .skp:hover{background:var(--surface2);border-color:var(--accent);color:var(--text);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.4);}
+    .skp:hover img{filter:grayscale(0) brightness(1);}
+
+    /* Certs */
+    .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+    .cc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:26px 28px;transition:all .3s;position:relative;overflow:hidden;}
+    .cc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(56,189,248,.06) 0%,transparent 60%);opacity:0;transition:opacity .3s;}
+    .cc:hover{border-color:rgba(56,189,248,.28);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5);}
+    .cc:hover::after{opacity:1;}
+    .ci{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+    .cn{font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.4;}
+    .cd{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);}
+
+    /* Projects */
+    .pl{display:flex;flex-direction:column;gap:12px;}
+    .pc{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .3s;}
+    .pc:hover{border-color:rgba(56,189,248,.22);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+    .pt{display:flex;align-items:center;justify-content:space-between;padding:26px 30px;cursor:pointer;}
+    .ptl{display:flex;align-items:center;gap:22px;}
+    .pnum{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:2px;width:28px;}
+    .pnm{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:3px;transition:color .3s;}
+    .pc:hover .pnm{color:var(--accent);}
+    .pkind{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);letter-spacing:1px;}
+    .parr{font-size:1.3rem;color:var(--text3);transition:all .3s;}
+    .pc:hover .parr{color:var(--accent);transform:translate(4px,-4px);}
+    .pb{padding:0 30px 26px 80px;border-top:1px solid var(--border);display:none;}
+    .pb.open{display:block;}
+    .pdesc{color:var(--text2);font-size:.92rem;line-height:1.75;padding-top:20px;margin-bottom:18px;}
+    .tw{display:flex;flex-wrap:wrap;gap:8px;}
+    .tt{font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:4px 10px;border:1px solid rgba(56,189,248,.22);color:var(--accent);border-radius:3px;letter-spacing:1px;}
+
+    /* Contact */
+    .cw{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+    .ch{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;line-height:1.1;letter-spacing:-1px;margin-bottom:22px;}
+    .ch em{font-style:italic;color:var(--accent);}
+    .csub{color:var(--text2);font-size:.93rem;line-height:1.8;margin-bottom:38px;}
+    .clinks{display:flex;flex-direction:column;gap:12px;}
+    .clink{display:flex;align-items:center;gap:16px;text-decoration:none;padding:15px 18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .3s;}
+    .clink:hover{border-color:var(--accent);background:var(--surface2);transform:translateX(6px);}
+    .cico{width:38px;height:38px;background:var(--surface2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+    .clbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;}
+    .cval{font-size:.86rem;color:var(--text);}
+    .cf{display:flex;flex-direction:column;gap:14px;}
+    .fl{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:7px;}
+    .fi,.fta{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:13px 15px;color:var(--text);font-family:'Syne',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;resize:none;}
+    .fi:focus,.fta:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.06);}
+    .fta{height:108px;}
+    .fsub{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:13px 30px;font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;cursor:none;border-radius:6px;transition:all .3s;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;}
+    .fsub:hover{background:var(--accent);color:#03070d;transform:translateY(-2px);box-shadow:0 10px 28px rgba(56,189,248,.25);}
+
+    /* Footer */
+    footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:36px 60px;display:flex;justify-content:space-between;align-items:center;}
+    .fl2{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);letter-spacing:1.5px;}
+    .fbrand{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--accent);}
+    .fr{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);}
+
+    /* Responsive */
+    @media(max-width:900px){
+      nav{padding:0 20px;} .nav-links{display:none;}
+      #hero{padding:90px 20px 50px;}
+      .hero-in{grid-template-columns:1fr;gap:40px;}
+      .hero-r{flex-direction:row;flex-wrap:wrap;}
+      .scard{flex:1;min-width:140px;}
+      .wrap{padding:70px 20px;}
+      .ag,.cw{grid-template-columns:1fr;gap:40px;}
+      footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="stars"></canvas>
+<div class="grid-bg"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A. Harshith</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-badge"><span class="ldot"></span>Open to Opportunities</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-in">
+    <div>
+      <div class="hero-tag">Portfolio &mdash; 2025</div>
+      <h1 class="hero-name">Aripelli<br><span class="ln2">Harshith</span></h1>
+      <div class="hero-sub" id="hsub">&nbsp;<span class="cur-b"></span></div>
+      <p class="hero-desc">Undergraduate at <strong>Malla Reddy University</strong> specialising in <strong>Blockchain Technology</strong>. Passionate about building meaningful digital products where design meets function.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="bp">View Projects</a>
+        <a href="#contact" class="bo">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="scard">
+        <div><div class="s-lbl">Project Shipped</div><div class="s-val">01</div></div>
+        <div class="s-ico">🚀</div>
+      </div>
+      <div class="scard">
+        <div><div class="s-lbl">Certifications</div><div class="s-val">03</div></div>
+        <div class="s-ico">🎓</div>
+      </div>
+      <div class="scard">
+        <div><div class="s-lbl">Technologies</div><div class="s-val">06</div></div>
+        <div class="s-ico">⚙️</div>
+      </div>
+      <div class="hero-loc">Hyderabad, Telangana, India</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="wrap" id="about">
+  <div class="sh"><span class="sn">01</span><h2 class="st">About <em>Me</em></h2><div class="sl"></div></div>
+  <div class="ag">
+    <div>
+      <p class="ap">Hi, I'm <strong>Harshith</strong> — a passionate undergrad at <strong>Malla Reddy University</strong> pursuing B.Tech in <strong>Blockchain Technology</strong>.</p>
+      <p class="ap">My work sits at the intersection of blockchain infrastructure and modern web development. I've built a healthcare e-commerce platform — Medicom — and I'm constantly expanding my technical toolkit to solve real-world problems.</p>
+      <p class="ap">I believe in shipping, iterating, and learning fast. Clean UIs, solid backends, and purposeful products are what drive me.</p>
+      <div class="atags">
+        <span class="tpill">Blockchain</span><span class="tpill">Full Stack Dev</span><span class="tpill">UI Development</span><span class="tpill">E-Commerce</span><span class="tpill">Problem Solving</span>
+      </div>
+    </div>
+    <div>
+      <table class="itable">
+        <tr><td class="ik">Status</td><td class="iv"><span class="avail"><span class="adot"></span>Available for work</span></td></tr>
+        <tr><td class="ik">University</td><td class="iv">Malla Reddy University</td></tr>
+        <tr><td class="ik">Degree</td><td class="iv">B.Tech — Blockchain</td></tr>
+        <tr><td class="ik">Location</td><td class="iv">Hyderabad, India</td></tr>
+        <tr><td class="ik">Email</td><td class="iv"><a href="mailto:aripelliharshith123@gmail.com">aripelliharshith123@gmail.com</a></td></tr>
+        <tr><td class="ik">LinkedIn</td><td class="iv"><a href="https://www.linkedin.com/in/aripelli-harshith-8626b3355/" target="_blank">aripelli-harshith</a></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="wrap" id="skills">
+  <div class="sh"><span class="sn">02</span><h2 class="st">Tech <em>Stack</em></h2><div class="sl"></div></div>
+  <div class="skw">
+    <div>
+      <div class="skcn">Frontend</div>
+      <div class="skf">
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">HTML5</div>
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">CSS3</div>
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS">JavaScript</div>
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">React</div>
+      </div>
+    </div>
+    <div>
+      <div class="skcn">Backend &amp; Database</div>
+      <div class="skf">
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">Python</div>
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">MySQL</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="wrap" id="certifications">
+  <div class="sh"><span class="sn">03</span><h2 class="st">Certifi<em>cations</em></h2><div class="sl"></div></div>
+  <div class="cg">
+    <div class="cc"><div class="ci">DevTown</div><div class="cn">TRIE DSA — Search Like a Coding Wizard</div><div class="cd">July 2025</div></div>
+    <div class="cc"><div class="ci">be10x</div><div class="cn">AI Tools Workshop</div><div class="cd">June 2025</div></div>
+    <div class="cc"><div class="ci">UnikodeX</div><div class="cn">DevXAI — App Development Using AI &amp; Freelancing Skills</div><div class="cd">March 2025</div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="wrap" id="projects">
+  <div class="sh"><span class="sn">04</span><h2 class="st">Featured <em>Projects</em></h2><div class="sl"></div></div>
+  <div class="pl">
+    <div class="pc">
+      <div class="pt" onclick="this.nextElementSibling.classList.toggle('open')">
+        <div class="ptl">
+          <span class="pnum">01</span>
+          <div><div class="pnm">Medicom</div><div class="pkind">Healthcare E-Commerce Platform</div></div>
+        </div>
+        <span class="parr">↗</span>
+      </div>
+      <div class="pb open">
+        <p class="pdesc">A full-featured medicine and supplement e-commerce platform built as a college project. Features user authentication, product search, shopping cart, and a clean mobile-responsive UI. Focused on making healthcare products digitally accessible with a modern storefront experience.</p>
+        <div class="tw">
+          <span class="tt">HTML/CSS</span><span class="tt">JavaScript</span><span class="tt">Python</span><span class="tt">MySQL</span><span class="tt">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="wrap" id="contact">
+  <div class="sh"><span class="sn">05</span><h2 class="st">Get In <em>Touch</em></h2><div class="sl"></div></div>
+  <div class="cw">
+    <div>
+      <div class="ch">Let's build<br>something <em>great.</em></div>
+      <p class="csub">Open to internships, collaborations, and interesting projects. If you have an idea or just want to connect — drop a message.</p>
+      <div class="clinks">
+        <a href="mailto:aripelliharshith123@gmail.com" class="clink">
+          <div class="cico">✉</div>
+          <div><div class="clbl">Email</div><div class="cval">aripelliharshith123@gmail.com</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/aripelli-harshith-8626b3355/" target="_blank" class="clink">
+          <div class="cico" style="font-weight:700;font-size:.9rem">in</div>
+          <div><div class="clbl">LinkedIn</div><div class="cval">aripelli-harshith-8626b3355</div></div>
+        </a>
+      </div>
+    </div>
+    <form class="cf" onsubmit="doSubmit(event)">
+      <div><label class="fl">Your Name</label><input class="fi" type="text" placeholder="Enter your name" required></div>
+      <div><label class="fl">Email</label><input class="fi" type="email" placeholder="your@email.com" required></div>
+      <div><label class="fl">Message</label><textarea class="fta" placeholder="Tell me about your project or idea..." required></textarea></div>
+      <button type="submit" class="fsub" id="fsub">Send Message <span>→</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl2">© 2025 Aripelli Harshith. All rights reserved.</div>
+  <div class="fbrand">A. Harshith</div>
+  <div class="fr">Hyderabad, India</div>
+</footer>
+
+<script>
+/* === CURSOR === */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ar(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ar);})();
+document.querySelectorAll('a,button,.skp,.cc,.pc,.scard').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* === STARFIELD === */
+(function(){
+  const c=document.getElementById('stars'),ctx=c.getContext('2d');
+  let W,H,S=[];
+  function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  rsz();window.addEventListener('resize',rsz);
+  for(let i=0;i<240;i++)S.push({x:Math.random()*10000,y:Math.random()*10000,r:.2+Math.random()*1.4,sp:.03+Math.random()*.18,o:.2+Math.random()*.8,tw:Math.random()*Math.PI*2});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    S.forEach(s=>{
+      s.tw+=s.sp*.04;
+      const osc=.5+.5*Math.sin(s.tw);
+      ctx.beginPath();ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(180,220,255,${s.o*osc})`;ctx.fill();
+      s.y-=s.sp*.4;if(s.y<0)s.y=H+s.r;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* === SCROLL FADE === */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.wrap').forEach(el=>obs.observe(el));
+
+/* === TYPEWRITER === */
+const roles=['Blockchain Developer','Web Developer','Problem Solver','Tech Enthusiast'];
+let ri=0,ci=0,del=false;
+const sub=document.getElementById('hsub');
+function type(){
+  const r=roles[ri];
+  if(!del){sub.innerHTML=r.slice(0,++ci)+'<span class="cur-b"></span>';if(ci===r.length){del=true;setTimeout(type,2200);return;}}
+  else{sub.innerHTML=r.slice(0,--ci)+'<span class="cur-b"></span>';if(ci===0){del=false;ri=(ri+1)%roles.length;}}
+  setTimeout(type,del?45:85);
+}
+setTimeout(type,800);
+
+/* === FORM === */
+function doSubmit(e){
+  e.preventDefault();
+  const b=document.getElementById('fsub');
+  b.innerHTML='✓ Message Sent!';b.style.background='var(--accent)';b.style.color='#03070d';
+  setTimeout(()=>{b.innerHTML='Send Message <span>→</span>';b.style.background='';b.style.color='';e.target.reset();},3000);
+}
+
+/* === PARALLAX AURORA === */
+document.addEventListener('mousemove',e=>{
+  const px=(e.clientX/innerWidth-.5)*20,py=(e.clientY/innerHeight-.5)*20;
+  document.querySelector('.a1').style.transform=`translate(${px*.6}px,${py*.6}px)`;
+  document.querySelector('.a2').style.transform=`translate(${-px*.4}px,${-py*.4}px)`;
+  document.querySelector('.a3').style.transform=`translate(${px*.3}px,${py*.3}px)`;
+});
+</script>
+</body>
+</html>
