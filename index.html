@@ -101,12 +101,25 @@
     .adot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pd 1.5s ease-in-out infinite;}
 
     /* Skills */
-    .skw{display:flex;flex-direction:column;gap:44px;}
+    .skw{display:flex;flex-direction:column;gap:44px;
+    }
     .skcn{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;}
     .skf{display:flex;flex-wrap:wrap;gap:10px;}
     .skp{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);padding:11px 20px;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--text2);transition:all .3s;cursor:default;}
-    .skp img{width:22px;height:22px;object-fit:contain;filter:grayscale(1) brightness(.5);transition:filter .3s;}
-    .skp:hover{background:var(--surface2);border-color:var(--accent);color:var(--text);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.4);}
+    /*.skp img{width:22px;height:22px;object-fit:contain;filter:grayscale(1) brightness(.5);transition:filter .3s;}
+    .skp:hover{background:var(--surface2);border-color:var(--accent);color:var(--text);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.4);}*/
+    .skp img {
+    width: 28px;
+    transition: all 0.3s ease;
+    filter: brightness(0.8);
+}
+
+.skp:hover img {
+    filter: brightness(1.8)
+            drop-shadow(0 0 8px #38bdf8)
+            drop-shadow(0 0 16px #38bdf8);
+    transform: scale(1.1);
+}
     .skp:hover img{filter:grayscale(0) brightness(1);}
 
     /* Certificate Gallery */
@@ -200,6 +213,9 @@
       .wrap{padding:70px 20px;}
       .ag,.cw{grid-template-columns:1fr;gap:40px;}
       footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center;}
+    }
+    .solidity{
+      color: #c0bec3;
     }
   </style>
 </head>
@@ -298,8 +314,8 @@
     <div>
       <div class="skcn">Blockchain</div>
       <div class="skf">
-        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-plain.svg" alt="Solidity">Solidity</div>
-        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ethereum/ethereum-original.svg" alt="Ethereum">Ethereum</div>
+        <div class="skp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-plain.svg" alt="Solidity", class="solidity">Solidity</div>
+        <div class="skp"><img src="https://simpleicons.org/icons/ethereum.svg" alt="Ethereum">Ethereum</div>
       </div>
     </div>
       <div class="skf">
